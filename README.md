@@ -1,6 +1,6 @@
 # HabitTrack
 
-A dark-themed weekly habit tracker built with vanilla HTML, CSS, and JavaScript. Inspired by the HabitKit mobile app.
+A dark-themed weekly habit tracker built with vanilla HTML, CSS, and JavaScript. 
 
 ## How to run
 
