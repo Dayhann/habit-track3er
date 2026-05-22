@@ -13,11 +13,98 @@ const COLORS = [
 ];
 
 // ===== STATE =====
-// habit: { id, name, description, color, checks: { "YYYY-MM-DD": true } }
 let habits = [];
 let currentView = "grid";
 let weekOffset = 0;
 let selectedColor = COLORS[0];
+
+// ===== DATE HELPERS =====
+function getMonday(date) {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function getWeekDays() {
+  const today = new Date();
+  const monday = getMonday(today);
+  monday.setDate(monday.getDate() + weekOffset * 7);
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    days.push(d);
+  }
+  return days;
+}
+
+function getLastNDays(n) {
+  const days = [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const base = new Date(today);
+  base.setDate(base.getDate() + weekOffset * 7);
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(base);
+    d.setDate(base.getDate() - i);
+    days.push(d);
+  }
+  return days;
+}
+
+function formatDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function isToday(d) {
+  return formatDate(d) === formatDate(new Date());
+}
+
+function isFuture(d) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const compare = new Date(d);
+  compare.setHours(0, 0, 0, 0);
+  return compare > today;
+}
+
+function isThisWeek() {
+  return weekOffset === 0;
+}
+
+// ===== STREAK CALCULATION =====
+function calculateStreak(habit) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayStr = formatDate(today);
+
+  let startDate;
+  if (habit.checks[todayStr]) {
+    startDate = new Date(today);
+  } else {
+    startDate = new Date(today);
+    startDate.setDate(startDate.getDate() - 1);
+  }
+
+  let streak = 0;
+  let d = new Date(startDate);
+  while (true) {
+    const key = formatDate(d);
+    if (habit.checks[key]) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
 
 // ===== PERSISTENCE =====
 function save() {
@@ -63,4 +150,3 @@ function checkSvg(size) {
 
 // ===== INIT =====
 load();
-console.log("HabitTrack: data layer ready, habits:", habits.length);
