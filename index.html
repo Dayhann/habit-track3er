@@ -10,9 +10,18 @@
   <div class="app">
     <header class="top-bar">
       <h1 class="logo">Habit<span class="logo-accent">Track</span></h1>
+      <button class="add-btn" id="openAddModal" aria-label="Add new habit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
     </header>
-    <div class="content" id="content">
-      <p style="color:#888;padding:40px 20px;">Loading...</p>
+    <div class="content" id="content"></div>
+    <nav class="bottom-bar" aria-label="View navigation">
+      <button class="tab-btn active" data-view="grid" aria-label="Grid view">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    </nav>
+    <div class="modal-overlay hidden" id="modalOverlay">
+      <div class="modal"><div class="modal-header"><button class="modal-close" id="closeModal">&times;</button><h2>New Habit</h2></div><div class="modal-body"><p style="color:#888">Form coming soon...</p></div></div>
     </div>
   </div>
   <script src="javascript.js"></script>
