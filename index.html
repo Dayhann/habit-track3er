@@ -8,61 +8,13 @@
 </head>
 <body>
   <div class="app">
-
-    <!-- Top bar -->
     <header class="top-bar">
       <h1 class="logo">Habit<span class="logo-accent">Track</span></h1>
-      <button class="add-btn" id="openAddModal" aria-label="Add new habit">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      </button>
     </header>
-
-    <!-- Week nav (visible in checklist view) -->
-    <nav class="week-nav hidden" id="weekNav" aria-label="Week navigation">
-      <button id="prevWeek" aria-label="Previous week">&larr;</button>
-      <span class="week-label" id="weekLabel"></span>
-      <button id="nextWeek" aria-label="Next week">&rarr;</button>
-      <button class="today-btn hidden" id="todayBtn">Today</button>
-    </nav>
-
-    <!-- Main content area -->
     <div class="content" id="content">
-      <!-- Rendered by JS -->
+      <p style="color:#888;padding:40px 20px;">Loading...</p>
     </div>
-
-    <!-- Bottom tab bar -->
-    <nav class="bottom-bar" aria-label="View navigation">
-      <button class="tab-btn active" data-view="grid" aria-label="Grid view">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </button>
-      <button class="tab-btn" data-view="checklist" aria-label="Checklist view">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l3 3 5-5"/><line x1="4" y1="17" x2="20" y2="17"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
-      </button>
-      <button class="tab-btn" data-view="list" aria-label="List view">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
-      </button>
-    </nav>
-
-    <!-- Add Habit Modal -->
-    <div class="modal-overlay hidden" id="modalOverlay">
-      <div class="modal" role="dialog" aria-label="New Habit">
-        <div class="modal-header">
-          <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
-          <h2>New Habit</h2>
-        </div>
-        <form id="addHabitForm" class="modal-body">
-          <label class="form-label" for="habitName">Name</label>
-          <input type="text" id="habitName" class="form-input" placeholder="e.g. Read 30 min" maxlength="40" autocomplete="off" required>
-          <label class="form-label" for="habitDesc">Description</label>
-          <input type="text" id="habitDesc" class="form-input" placeholder="Optional description" maxlength="80" autocomplete="off">
-          <label class="form-label">Color</label>
-          <div class="color-grid" id="colorGrid"></div>
-          <button type="submit" class="save-btn">Save</button>
-        </form>
-      </div>
-    </div>
-
   </div>
-<script src="javascript.js"> </script>
+  <script src="javascript.js"></script>
 </body>
 </html>
